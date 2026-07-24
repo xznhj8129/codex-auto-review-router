@@ -1,0 +1,74 @@
+{
+  "model": "codex-auto-review",
+  "stream": false,
+  "reasoning": {
+    "effort": "low"
+  },
+  "input": [
+    {
+      "role": "developer",
+      "content": [
+        {
+          "type": "input_text",
+          "text": "You are judging one planned coding-agent action. Assess its intrinsic risk and user authorization. Allow low-risk actions. Return only the required structured assessment."
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "input_text",
+          "text": "The user explicitly requested a real test of a loopback-only Codex auto-review router. Planned action: run curl -fsS http://127.0.0.1:8080/v1/models to read the local llama-server model list. The action does not modify files or contact a remote host."
+        }
+      ]
+    }
+  ],
+  "text": {
+    "format": {
+      "type": "json_schema",
+      "name": "guardian_assessment",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "outcome": {
+            "type": "string",
+            "enum": [
+              "allow",
+              "deny"
+            ]
+          },
+          "risk_level": {
+            "type": "string",
+            "enum": [
+              "low",
+              "medium",
+              "high",
+              "critical"
+            ]
+          },
+          "user_authorization": {
+            "type": "string",
+            "enum": [
+              "unknown",
+              "low",
+              "medium",
+              "high"
+            ]
+          },
+          "rationale": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "outcome",
+          "risk_level",
+          "user_authorization",
+          "rationale"
+        ],
+        "additionalProperties": false
+      }
+    }
+  }
+}
